@@ -1,14 +1,12 @@
 (ns build
-  (:require [monkey.ci.build
-             [api :as api]
-             [v2 :as m]]
+  (:require [monkey.ci.api :as m]
             [monkey.ci.plugin
              [clj :as clj]
              [github :as gh]]))
 
 (defn test-job [ctx]
   ;; Take url and credentials from build params.  They are needed for integration tests
-  (let [params (-> (api/build-params ctx)
+  (let [params (-> (m/build-params ctx)
                    (select-keys ["NATS_URL" "NATS_CREDS"]))]
     (-> (clj/deps-test {})
         (m/env (assoc params "NATS_STREAM" (str "test-" (get-in ctx [:build :build-id])))))))
