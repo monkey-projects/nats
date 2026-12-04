@@ -1,6 +1,6 @@
 {:deps {camel-snake-kebab/camel-snake-kebab {:mvn/version "0.4.3"}
-        cheshire/cheshire {:mvn/version "6.1.0"}
-        io.nats/jnats {:mvn/version "2.23.0"}
+        cheshire/cheshire {:mvn/version "6.2.1"}
+        io.nats/jnats {:mvn/version "2.27.0"}
         org.slf4j/jul-to-slf4j {:mvn/version "2.1.0-alpha1"}}
 
  :paths ["src"]
@@ -12,7 +12,7 @@
   ;; clj -X:test
   :test
   {:extra-paths ["test" "dev-resources"]
-   :extra-deps {ch.qos.logback/logback-classic {:mvn/version "1.5.20"}
+   :extra-deps {ch.qos.logback/logback-classic {:mvn/version "1.6.8"}
                 com.monkeyprojects/build {:mvn/version "0.3.1"}
                 yogthos/config {:mvn/version "1.2.1"}}
    :exec-fn monkey.test/all}
